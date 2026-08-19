@@ -1,69 +1,176 @@
-import Image from "next/image";
+import IntroSequence from "./components/IntroSequence";
+import AnimatedBackground from "./components/AnimatedBackground";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Experience from "./components/Experience";
+import Projects from "./components/Projects";
+import Skills from "./components/Skills";
+import Education from "./components/Education";
+import Certifications from "./components/Certifications";
+import Achievements from "./components/Achievements";
+import Contact from "./components/Contact";
+import IrisAssistant from "./components/IrisAssistant";
+
+const stats = [
+  {
+    value: "01+",
+    label: "Security Experience",
+  },
+  {
+    value: "10+",
+    label: "Certifications",
+  },
+  {
+    value: "05+",
+    label: "Projects Built",
+  },
+  {
+    value: "∞",
+    label: "Curiosity",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main
+      id="top"
+      className="relative min-h-screen overflow-x-hidden bg-transparent text-white selection:bg-violet-500/30"
+    >
+      {/* =====================================================
+          CINEMATIC INTRO SEQUENCE
+      ====================================================== */}
+
+      <IntroSequence />
+
+      {/* =====================================================
+          PREMIUM ANIMATED BACKGROUND
+      ====================================================== */}
+
+      <AnimatedBackground />
+
+      {/* =====================================================
+          MAIN WEBSITE CONTENT
+      ====================================================== */}
+
+      <div className="relative z-10">
+
+        {/* ===================================================
+            NAVBAR
+        ==================================================== */}
+
+        <Navbar />
+
+        {/* ===================================================
+            HERO
+        ==================================================== */}
+
+        <Hero />
+
+        {/* ===================================================
+            STATS
+        ==================================================== */}
+
+        <section className="relative mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="grid grid-cols-2 overflow-hidden rounded-2xl border-y border-white/[0.08] bg-black/[0.12] py-7 backdrop-blur-md sm:grid-cols-4">
+
+            {stats.map((stat, index) => (
+              <div
+                key={stat.label}
+                className={`relative px-5 py-2 ${
+                  index < 3
+                    ? "border-white/[0.08] sm:border-r"
+                    : ""
+                } ${
+                  index >= 2
+                    ? "border-t border-white/[0.08] sm:border-t-0"
+                    : ""
+                }`}
+              >
+
+                {/* Stat Atmosphere */}
+
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-violet-500/[0.035] via-transparent to-cyan-500/[0.025]" />
+
+                {/* Stat Value */}
+
+                <p className="relative bg-gradient-to-r from-white via-violet-100 to-cyan-200 bg-clip-text text-2xl font-semibold tracking-tight text-transparent sm:text-3xl">
+                  {stat.value}
+                </p>
+
+                {/* Stat Label */}
+
+                <p className="relative mt-1 text-xs text-zinc-500">
+                  {stat.label}
+                </p>
+
+              </div>
+            ))}
+
+          </div>
+        </section>
+
+        {/* ===================================================
+            ABOUT
+        ==================================================== */}
+
+        <About />
+
+        {/* ===================================================
+            EXPERIENCE
+        ==================================================== */}
+
+        <Experience />
+
+        {/* ===================================================
+            PROJECTS
+        ==================================================== */}
+
+        <Projects />
+
+        {/* ===================================================
+            SKILLS
+        ==================================================== */}
+
+        <Skills />
+
+        {/* ===================================================
+            EDUCATION
+        ==================================================== */}
+
+        <Education />
+
+        {/* ===================================================
+            CERTIFICATIONS
+        ==================================================== */}
+
+        <Certifications />
+
+        {/* ===================================================
+            ACHIEVEMENTS
+        ==================================================== */}
+
+        <Achievements />
+
+        {/* ===================================================
+            CONTACT
+        ==================================================== */}
+
+        <Contact />
+
+      </div>
+
+      {/* =====================================================
+          IRIS AI ASSISTANT
+          
+          Floating AI companion for the entire portfolio.
+          Kept outside the main content wrapper so IRIS can
+          remain fixed while the visitor scrolls through the
+          portfolio.
+      ====================================================== */}
+
+      <IrisAssistant />
+
+    </main>
   );
 }
